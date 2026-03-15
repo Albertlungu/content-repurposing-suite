@@ -1,0 +1,11 @@
+# Python dependencies for Vercel serverless
+fastapi==0.104.1
+mangum==0.17.0
+uvicorn[standard]==0.24.0
+
+# NLP dependencies (optional - will be installed if possible)
+spacy==3.7.2
+vaderSentiment==3.3.2
+
+# Note: spaCy model needs to be downloaded separately
+# Add en_core_web_sm via additional build step if needed

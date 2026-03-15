@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Repurposing Suite</title>
+    <!-- Tailwind CSS CDN for quick prototyping -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔄</text></svg>">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <div class="min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <span class="text-2xl mr-2">🔄</span>
+                            <span class="text-xl font-bold text-gray-900">Content Repurposing Suite</span>
+                            <span class="ml-2 px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">v0.1</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <button id="newProjectBtn" class="ml-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+                            + New Project
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Hero Section -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">
+                    Transform Long‑Form Content into Social Snippets
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Upload blogs, videos, or podcasts. Get TikTok clips, Twitter threads, LinkedIn carousels—automatically.
+                    <span class="font-semibold text-blue-600">Zero external API costs.</span>
+                </p>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left: Upload Area -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-2xl font-bold mb-6">Upload Content</h2>
+                        
+                        <!-- Upload Box -->
+                        <div id="uploadArea" class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:border-blue-400 transition cursor-pointer">
+                            <div class="mx-auto w-16 h-16 mb-4 text-gray-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Drag & drop files here</h3>
+                            <p class="text-gray-500 mb-4">or click to browse</p>
+                            <input type="file" id="fileInput" class="hidden" multiple>
+                            <label for="fileInput" class="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium cursor-pointer">
+                                Choose Files
+                            </label>
+                            <p class="text-sm text-gray-400 mt-4">Supports: .txt, .md, .pdf, .mp3, .mp4, .mov, YouTube URLs</p>
+                        </div>
+
+                        <!-- Progress -->
+                        <div id="progressSection" class="mt-6 hidden">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Processing...</span>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="progressBar" class="bg-blue-600 h-2 rounded-full w-0"></div>
+                            </div>
+                        </div>
+
+                        <!-- URL Input -->
+                        <div class="mt-8">
+                            <h3 class="text-lg font-semibold mb-3">Or paste a URL</h3>
+                            <div class="flex">
+                                <input type="text" id="urlInput" placeholder="https://youtube.com/watch?v=..." class="flex-grow px-4 py-3 border rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button id="processUrlBtn" class="px-6 py-3 bg-gray-800 text-white rounded-r-lg hover:bg-gray-900 transition font-medium">
+                                    Process
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Preview -->
+                    <div id="resultsSection" class="bg-white rounded-xl shadow-lg p-6 mt-8 hidden">
+                        <h2 class="text-2xl font-bold mb-6">Generated Content</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Platform Cards will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Sidebar -->
+                <div class="space-y-8">
+                    <!-- Projects List -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold mb-4">Recent Projects</h2>
+                        <div id="projectsList" class="space-y-3">
+                            <div class="text-gray-500 italic">No projects yet</div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Templates -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold mb-4">Platform Templates</h2>
+                        <div class="space-y-3">
+                            <div class="flex items-center p-3 border rounded-lg hover:bg-blue-50 cursor-pointer">
+                                <div class="w-8 h-8 mr-3 text-blue-600">🐦</div>
+                                <div>
+                                    <div class="font-medium">Twitter Thread</div>
+                                    <div class="text-sm text-gray-500">5‑10 tweet series</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-3 border rounded-lg hover:bg-pink-50 cursor-pointer">
+                                <div class="w-8 h-8 mr-3 text-pink-600">🎵</div>
+                                <div>
+                                    <div class="font-medium">TikTok/Reels</div>
+                                    <div class="text-sm text-gray-500">9:16 video clips</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-3 border rounded-lg hover:bg-blue-50 cursor-pointer">
+                                <div class="w-8 h-8 mr-3 text-blue-800">💼</div>
+                                <div>
+                                    <div class="font-medium">LinkedIn Carousel</div>
+                                    <div class="text-sm text-gray-500">PDF slides + captions</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold mb-4">Your Stats</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="text-3xl font-bold text-blue-600">0</div>
+                                <div class="text-gray-600">Projects processed</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-green-600">0h</div>
+                                <div class="text-gray-600">Time saved</div>
+                            </div>
+                            <div class="pt-4 border-t">
+                                <div class="text-sm text-gray-500">Constraints</div>
+                                <div class="flex items-center mt-2">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                                    <span class="text-sm">No external APIs</span>
+                                </div>
+                                <div class="flex items-center mt-1">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                                    <span class="text-sm">Local processing only</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t bg-white py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        <div class="flex items-center">
+                            <span class="text-xl mr-2">🔄</span>
+                            <span class="font-bold">Content Repurposing Suite</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-1">Zero‑cost AI repurposing • MVP v0.1</p>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        <span class="font-medium">Budget:</span> $0 • 
+                        <span class="font-medium">APIs:</span> None • 
+                        <span class="font-medium">Status:</span> Development
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
